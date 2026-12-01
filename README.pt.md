@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="Imagem do dsh-canteen-retention-check: a janela de retenção de 48 horas com cinco linhas reais das fixtures — sem diferenças, CF-001 nome vazio, CF-002 120 g abaixo do mínimo de 125 g, CF-008 texto de modelo e CF-006 saída às 2 horas; a faixa inferior marca CF-010 como skipped ao correr com um só registo">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="Imagem do dsh-canteen-retention-check: a janela de retenção de 48 horas com cinco linhas reais das fixtures — sem diferenças, CF-001 nome vazio, CF-002 120 g abaixo do mínimo de 125 g, CF-008 texto de modelo e CF-006 saída às 2 horas; a faixa inferior marca CF-010 como skipped ao correr com um só registo">
 </picture>
 
 # dsh-canteen-retention-check
@@ -48,11 +48,11 @@ Regras e código estão separados: 9 regras de uma tabela mais 1 regra de duas t
 - **O que recebe**: uma lista de que linha, que coluna, o que falta e como corrigir; cada verificação que não pôde ser executada aparece em `skipped` com o motivo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-canteen-retention-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-canteen-retention-check-flow-v5-light.svg" width="100%" alt="Diagrama de estrutura: o registo alimenta oito regras do momento da colheita (quatro elementos, mínimo de 125 g, minuto, marcadores, datas futuras), a janela de 48 horas leva a CF-006 na saída, e CF-010 é a única regra de duas tabelas: precisa do menu e das amostras e fica em skipped[] com um só registo; os achados juntam-se em issues[] e a severidade é limitada pelo tipo de evidência">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-flow-v5-light.svg" width="100%" alt="Diagrama de estrutura: o registo alimenta oito regras do momento da colheita (quatro elementos, mínimo de 125 g, minuto, marcadores, datas futuras), a janela de 48 horas leva a CF-006 na saída, e CF-010 é a única regra de duas tabelas: precisa do menu e das amostras e fica em skipped[] com um só registo; os achados juntam-se em issues[] e a severidade é limitada pelo tipo de evidência">
 </picture>
 
-![dsh-canteen-retention-check: execução real de terminal](docs/assets/dsh-canteen-retention-check-demo.gif)
+![dsh-canteen-retention-check: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

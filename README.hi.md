@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="dsh-canteen-retention-check चित्र: 48 घंटे की नमूना-अवधि और पाँच वास्तविक फ़िक्स्चर पंक्तियाँ — कोई अंतर नहीं, CF-001 खाली व्यंजन नाम, CF-002 120 ग्राम 125 ग्राम से कम, CF-008 टेम्पलेट पाठ, और CF-006 केवल 2 घंटे में निकासी; नीचे की पट्टी बताती है कि एक ही रजिस्टर पर CF-010 skipped[] में जाता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="dsh-canteen-retention-check चित्र: 48 घंटे की नमूना-अवधि और पाँच वास्तविक फ़िक्स्चर पंक्तियाँ — कोई अंतर नहीं, CF-001 खाली व्यंजन नाम, CF-002 120 ग्राम 125 ग्राम से कम, CF-008 टेम्पलेट पाठ, और CF-006 केवल 2 घंटे में निकासी; नीचे की पट्टी बताती है कि एक ही रजिस्टर पर CF-010 skipped[] में जाता है">
 </picture>
 
 # dsh-canteen-retention-check
@@ -48,11 +48,11 @@ dsh plugin --profile <name> add dsh-canteen-retention-check
 - **यह क्या देता है**: «कौन-सी पंक्ति, कौन-सा स्तंभ, क्या कम है, कैसे सुधारें» की सूची; हर जाँच जो नहीं चल सकी, `skipped` में कारण के साथ दर्ज होती है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-canteen-retention-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-canteen-retention-check-flow-v5-light.svg" width="100%" alt="संरचना आरेख: रजिस्टर नमूना-समय की आठ नियमों में जाता है (चार तत्व, 125 ग्राम सीमा, मिनट, प्लेसहोल्डर, भविष्य तिथियाँ), 48 घंटे की अवधि निकासी पर CF-006 तक ले जाती है, और CF-010 एकमात्र दो-तालिका नियम है: उसे मेन्यू और नमूने दोनों चाहिए और एक ही रजिस्टर पर skipped[] में जाता है; निष्कर्ष issues[] में मिलते हैं और गंभीरता साक्ष्य के प्रकार से सीमित रहती है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-flow-v5-light.svg" width="100%" alt="संरचना आरेख: रजिस्टर नमूना-समय की आठ नियमों में जाता है (चार तत्व, 125 ग्राम सीमा, मिनट, प्लेसहोल्डर, भविष्य तिथियाँ), 48 घंटे की अवधि निकासी पर CF-006 तक ले जाती है, और CF-010 एकमात्र दो-तालिका नियम है: उसे मेन्यू और नमूने दोनों चाहिए और एक ही रजिस्टर पर skipped[] में जाता है; निष्कर्ष issues[] में मिलते हैं और गंभीरता साक्ष्य के प्रकार से सीमित रहती है">
 </picture>
 
-![dsh-canteen-retention-check का असली टर्मिनल रन](docs/assets/dsh-canteen-retention-check-demo.gif)
+![dsh-canteen-retention-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

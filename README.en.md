@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="dsh-canteen-retention-check hero: the 48-hour retention window with five real fixture rows — clean, CF-001 empty dish name, CF-002 120 g under the 125 g floor, CF-008 leftover template text, and CF-006 released after only 2 hours; the bottom strip marks CF-010 as skipped on a single-ledger run">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="dsh-canteen-retention-check hero: the 48-hour retention window with five real fixture rows — clean, CF-001 empty dish name, CF-002 120 g under the 125 g floor, CF-008 leftover template text, and CF-006 released after only 2 hours; the bottom strip marks CF-010 as skipped on a single-ledger run">
 </picture>
 
 # dsh-canteen-retention-check
@@ -50,8 +50,8 @@ Rules and code are separate: 9 single-table rules plus 1 cross-table rule (CF-01
 - **What it gives back**: a line-by-line list of what row, what column, what is missing, and how to fix it; every check that could not run is listed in `skipped` with its reason.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-canteen-retention-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-canteen-retention-check-flow-v5-light.svg" width="100%" alt="Structure diagram: the ledger feeds eight sampling-moment rules (four elements, the 125 g floor, minute precision, placeholders, future dates), the 48-hour window leads to CF-006 at release, and CF-010 is the one cross-table rule that needs a menu as well as the samples and lands in skipped[] on a single-ledger run; findings merge into issues[], severity capped by the evidence kind">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-flow-v5-light.svg" width="100%" alt="Structure diagram: the ledger feeds eight sampling-moment rules (four elements, the 125 g floor, minute precision, placeholders, future dates), the 48-hour window leads to CF-006 at release, and CF-010 is the one cross-table rule that needs a menu as well as the samples and lands in skipped[] on a single-ledger run; findings merge into issues[], severity capped by the evidence kind">
 </picture>
 
 ## Three-step setup
@@ -152,7 +152,7 @@ The result carries `plugin`, `target`, `checkedAt`, `rulesetVersion`, `summary`,
 
 ### Examples
 
-![dsh-canteen-retention-check: real terminal run](docs/assets/dsh-canteen-retention-check-demo.gif)
+![dsh-canteen-retention-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

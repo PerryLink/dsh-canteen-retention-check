@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="Imagen de dsh-canteen-retention-check: la ventana de retención de 48 horas con cinco filas reales de las fixtures — sin diferencias, CF-001 nombre vacío, CF-002 120 g por debajo del mínimo de 125 g, CF-008 texto de plantilla y CF-006 salida a las 2 horas; la franja inferior marca CF-010 como skipped al ejecutar con un solo registro">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="Imagen de dsh-canteen-retention-check: la ventana de retención de 48 horas con cinco filas reales de las fixtures — sin diferencias, CF-001 nombre vacío, CF-002 120 g por debajo del mínimo de 125 g, CF-008 texto de plantilla y CF-006 salida a las 2 horas; la franja inferior marca CF-010 como skipped al ejecutar con un solo registro">
 </picture>
 
 # dsh-canteen-retention-check
@@ -48,11 +48,11 @@ Reglas y código están separados: 9 reglas de una tabla más 1 regla de dos tab
 - **Qué devuelve**: una lista de qué fila, qué columna, qué falta y cómo corregirlo; cada comprobación que no pudo ejecutarse aparece en `skipped` con su motivo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-canteen-retention-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-canteen-retention-check-flow-v5-light.svg" width="100%" alt="Diagrama de estructura: el registro alimenta ocho reglas del momento de muestreo (cuatro elementos, mínimo de 125 g, minuto, marcadores, fechas futuras), la ventana de 48 horas lleva a CF-006 en la salida, y CF-010 es la única regla de dos tablas: necesita el menú y las muestras y queda en skipped[] con un solo registro; los hallazgos se unen en issues[] y la severidad se limita por el tipo de evidencia">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-flow-v5-light.svg" width="100%" alt="Diagrama de estructura: el registro alimenta ocho reglas del momento de muestreo (cuatro elementos, mínimo de 125 g, minuto, marcadores, fechas futuras), la ventana de 48 horas lleva a CF-006 en la salida, y CF-010 es la única regla de dos tablas: necesita el menú y las muestras y queda en skipped[] con un solo registro; los hallazgos se unen en issues[] y la severidad se limita por el tipo de evidencia">
 </picture>
 
-![dsh-canteen-retention-check: ejecución real de terminal](docs/assets/dsh-canteen-retention-check-demo.gif)
+![dsh-canteen-retention-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 
