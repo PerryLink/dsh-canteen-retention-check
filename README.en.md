@@ -7,13 +7,13 @@
 
 # dsh-canteen-retention-check
 
-Current version `0.2.6`.
+Current version `0.2.7`.
 
 **Check every retained-sample row against the four required elements, the 125-gram floor, the 48-hour window, and leftover template placeholders — report only what the ledger can prove, leave the verdict to the reviewer.**
 
 A data-type checker for DeepSeek Harness: it reads one canteen retention ledger (one row per retained sample), runs the bundled versioned rule pack (CF-001..CF-010), and never writes to the material — no network call, no model call.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
