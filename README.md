@@ -7,13 +7,13 @@
 
 # dsh-canteen-retention-check
 
-当前版本 `0.2.7`。
+当前版本 `0.2.8`。
 
 **核对食堂留样台账的四要素、125 克下限、48 小时冷藏与模板占位符——只列台账里能逐条指认的差异，结论留给审核人。**
 
 面向 DeepSeek Harness 的数据型核查插件：读入一份留样台账（每行一条留样记录），按随包的版本化规则包（CF-001..CF-010）逐条核对；只读材料、不改原件，无网络请求、不调用模型。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
