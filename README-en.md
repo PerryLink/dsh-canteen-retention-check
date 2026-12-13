@@ -7,7 +7,7 @@
 
 # dsh-canteen-retention-check
 
-Current version `0.2.9`.
+Current version `0.2.10`.
 
 **Check every retained-sample row against the four required elements, the 125-gram floor, the 48-hour window, and leftover template placeholders — report only what the ledger can prove, leave the verdict to the reviewer.**
 
@@ -152,9 +152,9 @@ The result carries `plugin`, `target`, `checkedAt`, `rulesetVersion`, `summary`,
 
 ### Examples
 
-![dsh-canteen-retention-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-demo.gif)
+![dsh-canteen-retention-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one. The sample uses the bundled material:
 

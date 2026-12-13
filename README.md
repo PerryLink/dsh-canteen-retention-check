@@ -7,7 +7,7 @@
 
 # dsh-canteen-retention-check
 
-当前版本 `0.2.9`。
+当前版本 `0.2.10`。
 
 **核对食堂留样台账的四要素、125 克下限、48 小时冷藏与模板占位符——只列台账里能逐条指认的差异，结论留给审核人。**
 
@@ -39,9 +39,9 @@ dsh plugin --profile <name> add dsh-canteen-retention-check
 
 ## 它是什么
 
-![dsh-canteen-retention-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-demo.gif)
+![dsh-canteen-retention-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-canteen-retention-check` 读取一份食堂留样台账——表头加每行一条留样记录——核对台账自身的齐备与时间自洽：品名、留样量、留样时间、留样人员四要素是否填写，留样量是否达到 125 克，留样时间是否记到时分且不在未来，出柜是否距留样满 48 小时，单元格里是否还残留 `XXX`、`待填` 这类模板文字。
 

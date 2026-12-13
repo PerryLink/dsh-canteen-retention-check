@@ -52,9 +52,9 @@ Reglas y código están separados: 9 reglas de una tabla más 1 regla de dos tab
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-flow-v5-light.svg" width="100%" alt="Diagrama de estructura: el registro alimenta ocho reglas del momento de muestreo (cuatro elementos, mínimo de 125 g, minuto, marcadores, fechas futuras), la ventana de 48 horas lleva a CF-006 en la salida, y CF-010 es la única regla de dos tablas: necesita el menú y las muestras y queda en skipped[] con un solo registro; los hallazgos se unen en issues[] y la severidad se limita por el tipo de evidencia">
 </picture>
 
-![dsh-canteen-retention-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-demo.gif)
+![dsh-canteen-retention-check: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 
