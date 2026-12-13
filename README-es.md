@@ -8,6 +8,8 @@
 
 # dsh-canteen-retention-check
 
+Versión actual `0.2.11`.
+
 **Comprueba cada fila de muestra retenida contra los cuatro elementos exigidos, el mínimo de 125 gramos, la ventana de 48 horas y los marcadores de plantilla que quedan: solo lista lo que el registro puede probar y deja el dictamen al revisor.**
 
 Un verificador de datos para DeepSeek Harness: lee un registro de retención de muestras de comedor (una fila por muestra), aplica el paquete de reglas versionado incluido (CF-001..CF-010) y nunca escribe en el material: sin red y sin llamadas al modelo.
