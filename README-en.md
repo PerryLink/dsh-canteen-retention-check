@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="dsh-canteen-retention-check hero: the 48-hour retention window with five real fixture rows — clean, CF-001 empty dish name, CF-002 120 g under the 125 g floor, CF-008 leftover template text, and CF-006 released after only 2 hours; the bottom strip marks CF-010 as skipped on a single-ledger run">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png" width="100%" alt="dsh-canteen-retention-check real tool-result card: the canteen_retention_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and output report">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>canteen_retention_check</code> tool result — the sample retention-ledger path as input and the tool's genuine Markdown report as output (1 error, 1 check skipped). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-canteen-retention-check
 
-Current version `0.2.10`.
+Current version `0.2.11`.
 
 **Check every retained-sample row against the four required elements, the 125-gram floor, the 48-hour window, and leftover template placeholders — report only what the ledger can prove, leave the verdict to the reviewer.**
 
@@ -385,7 +386,7 @@ node samples/quickstart/run.mjs
 #    skipped: 1
 ```
 
-The sample input is in `samples/quickstart/input/`, the expected summary in `samples/quickstart/expected/result.json`, the screenshot in `docs/assets/quickstart.png`. The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (the hero is drawn with Pillow, the structure diagram is hand-written SVG; both in light and dark) and are safe to re-run; the older single-skin flow diagram and demo assets stay in `docs/assets/` for external deep links.
+The sample input is in `samples/quickstart/input/`, the expected summary in `samples/quickstart/expected/result.json`, the screenshot in `docs/assets/quickstart.png`. The structure diagram is still generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hand-written SVG, light and dark, safe to re-run); **the hero is now a real screenshot**, `docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png`, captured with Playwright after the DSH dsh-v0.3.0-rc.1 Web UI rendered a real tool-output session built by the pipeline in `00-live/fleet-2026-12-13/assets/toolview-capture/` inside an isolated `DSH_HOME`. The generated hero banner, older single-skin flow diagram and demo assets stay in `docs/assets/` for external deep links.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `canteen`, `retention`, `food`
 

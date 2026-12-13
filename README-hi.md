@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="dsh-canteen-retention-check चित्र: 48 घंटे की नमूना-अवधि और पाँच वास्तविक फ़िक्स्चर पंक्तियाँ — कोई अंतर नहीं, CF-001 खाली व्यंजन नाम, CF-002 120 ग्राम 125 ग्राम से कम, CF-008 टेम्पलेट पाठ, और CF-006 केवल 2 घंटे में निकासी; नीचे की पट्टी बताती है कि एक ही रजिस्टर पर CF-010 skipped[] में जाता है">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png" width="100%" alt="dsh-canteen-retention-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में canteen_retention_check कॉल खुला हुआ, इनपुट आर्ग्युमेंट और आउटपुट जाँच रिपोर्ट के साथ">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>canteen_retention_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना-रजिस्टर फ़ाइल का पथ, आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (1 error, 1 जाँच नहीं चली)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-canteen-retention-check
 
@@ -378,7 +379,7 @@ node samples/quickstart/run.mjs
 #    skipped: 1
 ```
 
-नमूना इनपुट `samples/quickstart/input/` में, अपेक्षित सारांश `samples/quickstart/expected/result.json` में और स्क्रीनशॉट `docs/assets/quickstart.png` में है। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनती हैं (hero Pillow से बनता है और संरचना आरेख हस्तलिखित SVG है; दोनों हल्के और गहरे variant में) और दोबारा चलाई जा सकती हैं; पुराना एक-रूप फ़्लो डायग्राम और डेमो संपत्तियाँ बाहरी लिंक के लिए `docs/assets/` में रहती हैं।
+नमूना इनपुट `samples/quickstart/input/` में, अपेक्षित सारांश `samples/quickstart/expected/result.json` में और स्क्रीनशॉट `docs/assets/quickstart.png` में है। संरचना आरेख अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनता है (हस्तलिखित SVG, हल्का और गहरा variant, दोबारा चलाया जा सकता है); **hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png`, जिसे DSH dsh-v0.3.0-rc.1 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया। पुराना hero बैनर, एक-रूप फ़्लो डायग्राम और डेमो संपत्तियाँ बाहरी लिंक के लिए `docs/assets/` में रहती हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `canteen`, `retention`, `food`
 

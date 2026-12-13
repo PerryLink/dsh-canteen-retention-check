@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-zh-light.webp" width="100%" alt="dsh-canteen-retention-check 配图：左侧是标题与规则包版本，右侧是 48 小时留样窗口——五行真实样例行分别给出无差异、CF-001 品名空、CF-002 120 克低于 125 克下限、CF-008 残留占位符、CF-006 仅 2 小时即出柜的判定；底部标明 CF-010 跨表规则在单表运行时进入 skipped[]">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png" width="100%" alt="dsh-canteen-retention-check 真实工具结果卡片：DeepSeek Harness Web UI 中 canteen_retention_check 工具调用展开后的输入参数与输出核对报告">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>canteen_retention_check</code> 工具结果的真实渲染——输入为留样台账样例文件路径，输出为工具真实返回的 Markdown 核对报告（1 条 error、1 项未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-canteen-retention-check
 
-当前版本 `0.2.10`。
+当前版本 `0.2.11`。
 
 **核对食堂留样台账的四要素、125 克下限、48 小时冷藏与模板占位符——只列台账里能逐条指认的差异，结论留给审核人。**
 
@@ -377,7 +378,7 @@ node samples/quickstart/run.mjs
 #    skipped: 1
 ```
 
-样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，截图见 `docs/assets/quickstart.png`。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（hero 用 Pillow 绘制、结构图为手写 SVG，均为深浅双版），可重复执行；旧的单版流程图与演示图保留在 `docs/assets/` 供外链使用。
+样例输入在 `samples/quickstart/input/`，期望输出在 `samples/quickstart/expected/result.json`，截图见 `docs/assets/quickstart.png`。结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，深浅双版，可重复执行）；**hero 已换成真实截图** `docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH dsh-v0.3.0-rc.1 Web UI 渲染并交给 Playwright 截图。旧的 hero 横幅、单版流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `canteen`, `retention`, `food`
 

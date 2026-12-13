@@ -12,5 +12,55 @@
     "alt": "Animated dsh-canteen-retention-check terminal session",
     "caption": "Illustrative mockup: The same `pnpm test` run — 44/44 tests passed — assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-canteen-retention-check real tool-result card: the canteen_retention_check call expanded in the DeepSeek Harness Web UI",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the canteen_retention_check tool result from a fixture session built with the tool's real output (44-test checker; 1 error, 1 check skipped). Not a mockup.",
+    "real": true,
+    "illustrative": false,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T11:39:17Z",
+    "viewport": "1440x900",
+    "session_fixture": "toolview session fixture (session.v4.jsonl) materialized by 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs into an isolated DSH_HOME after validation through the shipped v4 reader restoreReleasedV4Artifact; rebuilt byte-for-byte from `session_spec` below with make-session.mjs",
+    "session_id": "toolview-canteen-20261213",
+    "session_spec": {
+      "id": "toolview-canteen-20261213",
+      "cwd": "/mnt/d/Projects/dsh/plugins/dsh-canteen-retention-check",
+      "prompt": "用自带样例跑一次食堂留样台账核对，告诉我发现了几条问题、严重程度如何。",
+      "steps": [
+        {
+          "tool": "canteen_retention_check",
+          "args": {
+            "file": "/mnt/d/Projects/dsh/plugins/dsh-canteen-retention-check/samples/quickstart/input/CF-001-unsafe.yaml"
+          },
+          "result": "# dsh-canteen-retention-check 检查结果\n\n- 检查对象：/mnt/d/Projects/dsh/plugins/dsh-canteen-retention-check/samples/quickstart/input/CF-001-unsafe.yaml\n- 检查时间：2026-12-13T11:37:41.100Z\n- 规则集版本：2026.3\n- 统计：错误 1 · 提示 0 · 参考 0\n\n## 差异明细\n\n### error（1 条）\n\n- `CF-001` [第1行 · 字段 foodName] 第 1 行「foodName」为空\n  - 依据：「foodName」应填写\n  - 条款：《学校食品安全与营养健康管理规定》（教育部 国家市场监督管理总局 国家卫生健康委员会令第45号） 第四十条：「中小学、幼儿园食堂应当对每餐次加工制作的每种食品成品进行留样，每个品种留样量应当满足检验需要，不得少于125克，并记录留样食品名称、留样量、留样时间、留样人员等。」\n  - 建议核对：补填留样食品名称；本条只核对是否填写，不判断名称是否与实际供餐品种一一对应\n\n## 未执行的检查\n\n以下 1 项检查未执行，其结论不包含在本报告中：\n\n- `CF-010`：需要菜单与留样两份台账；本次只给了一份，本条未执行\n\n---\n\n免责声明：本报告由程序按声明的规则集自动生成，仅列出与所引条款之间的字面差异，供人工复核线索使用；不构成对任何事实、行为或文件的定性意见，也不替代主管人员、评审专家或监管机构的判断。规则集的时效性与适用范围以引用文件的最新有效版本为准。"
+        }
+      ],
+      "finalText": "核对完成：1 条错误（error，0 提示 0 参考），另有 1 项检查未执行；明细见上方工具结果。",
+      "createdAt": 1797129000000,
+      "title": "食堂留样台账核对（真实样例）"
+    },
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node capture-real.mjs <token-url-file> toolview-canteen-20261213 canteen_retention_check docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png <facts.json>",
+    "selectors": {
+      "tool_card": "[data-tool=\"canteen_retention_check\"]",
+      "card_state_ok": "[data-tool=\"canteen_retention_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"canteen_retention_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"canteen_retention_check\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"canteen_retention_check\"",
+      "input JSON shows the ledger path samples/quickstart/input/CF-001-unsafe.yaml",
+      "output contains \"# dsh-canteen-retention-check 检查结果\"",
+      "output contains \"统计：错误 1 · 提示 0 · 参考 0\"",
+      "output contains \"### error（1 条）\"",
+      "output contains \"CF-010\" in the not-executed section"
+    ],
+    "image_sha256": "1e717733cc1c511d5ccd23075f73624d647688965f5afcc1ce8dbfa87d1e376f",
+    "image_bytes": 107512
   }
 ]

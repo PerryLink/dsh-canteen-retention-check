@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-hero-en-light.webp" width="100%" alt="Imagem do dsh-canteen-retention-check: a janela de retenção de 48 horas com cinco linhas reais das fixtures — sem diferenças, CF-001 nome vazio, CF-002 120 g abaixo do mínimo de 125 g, CF-008 texto de modelo e CF-006 saída às 2 horas; a faixa inferior marca CF-010 como skipped ao correr com um só registo">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-canteen-retention-check/main/docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado da ferramenta dsh-canteen-retention-check: a chamada canteen_retention_check expandida na interface web do DeepSeek Harness, com os seus argumentos de entrada e o relatório de saída">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>canteen_retention_check</code>: o caminho do registo de amostras como entrada e o relatório Markdown real da ferramenta como saída (1 erro, 1 verificação ignorada). A sessão é um fixture construído a partir da saída real e carregado pelo host, não um mockup.</sub>
 
 # dsh-canteen-retention-check
 
@@ -378,7 +379,7 @@ node samples/quickstart/run.mjs
 #    skipped: 1
 ```
 
-A entrada da amostra está em `samples/quickstart/input/`, o resumo esperado em `samples/quickstart/expected/result.json` e a captura em `docs/assets/quickstart.png`. As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (o hero é desenhado com Pillow e o diagrama de estrutura é SVG escrito à mão; ambos em variante clara e escura) e podem ser executadas de novo; o diagrama de fluxo de uma só pele e os recursos de demonstração antigos ficam em `docs/assets/` para ligações externas.
+A entrada da amostra está em `samples/quickstart/input/`, o resumo esperado em `samples/quickstart/expected/result.json` e a captura em `docs/assets/quickstart.png`. O diagrama de estrutura continua a ser gerado programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito à mão, variante clara e escura, pode ser executado de novo); **o hero é agora uma captura real**, `docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png`, obtida com Playwright depois de a interface web do DSH dsh-v0.3.0-rc.1 renderizar uma sessão com saída real da ferramenta criada pela pipeline em `00-live/fleet-2026-12-13/assets/toolview-capture/` num `DSH_HOME` isolado. O banner legado, o diagrama de fluxo de uma só versão e os recursos de demonstração antigos ficam em `docs/assets/` para ligações externas.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `canteen`, `retention`, `food`
 
