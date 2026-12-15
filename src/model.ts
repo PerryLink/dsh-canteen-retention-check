@@ -5,10 +5,10 @@
  * how they map onto canonical names; the shared kit supplies the reader and the
  * check engine, and the rule pack declares every check.
  *
- * The ledger is a single table — one row per retained sample. It is deliberately
- * not joined against a menu: a missing menu row means "we cannot prove which
- * dishes were served", which is a different finding from "this row is wrong", and
- * conflating them would report a shortage the kitchen cannot act on.
+ * The ledger is a single table — one row per retained sample. A served-dish menu
+ * is accepted separately for the optional cross-table rule (CF-010), which joins
+ * the two ledgers only when both are supplied; the single-table rules never
+ * silently mix the two inputs.
  */
 
 import { canonicaliseRow, parseTable, type TableSpec } from './shared/table.ts'
@@ -45,6 +45,40 @@ export const SPEC: TableSpec = {
 
 /** Fields the material must carry somewhere for the reader to accept it. */
 export const REQUIRE_ANY_OF = ['留样食品名称', 'foodName', '留样量', 'sampleWeight', '留样时间', 'sampledAt']
+
+/** Columns of the optional served-dish menu used by the CF-010 cross-table rule. */
+const MENU_COLUMNS = {
+  date: ['日期', '供餐日期', '用餐日期', 'date', 'day'],
+  meal: ['餐次', '餐別', '早餐', 'meals', 'meal'],
+  dish: ['菜品', '食品名称', '菜名', '菜品种类', 'dish', 'foodName'],
+} as const
+
+/** How the menu material declares its table. */
+export const MENU_SPEC: TableSpec = {
+  rowKeys: ['rows', 'items', 'menu', 'menus', 'dishes', '菜单', '菜品'],
+  columns: MENU_COLUMNS,
+  header: {
+    canteen: ['canteen', '食堂名称', '单位名称'],
+    period: ['period', '期间', '月份'],
+    checkedAt: ['checkedAt', '核对日期', '检查日期'],
+  },
+}
+
+/** Fields the menu material must carry somewhere for the reader to accept it. */
+export const MENU_REQUIRE_ANY_OF = ['日期', 'date', '菜品', 'dish', '食品名称', 'foodName']
+
+/**
+ * Parse a served-dish menu for the CF-010 cross-table rule.
+ *
+ * @param source - JSON or YAML text.
+ * @param target - description of where the material came from.
+ * @returns the normalised menu table.
+ */
+export function parseMenu(source: string, target: string): TableInput {
+  const table = parseTable(source, target, { ...MENU_SPEC, requireAnyOf: MENU_REQUIRE_ANY_OF })
+  for (const row of table.rows) canonicaliseRow(row, MENU_SPEC)
+  return table
+}
 
 /**
  * Parse the material and attach its canonical field names.

@@ -19,7 +19,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-canteen-retention-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-canteen-retention-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-canteen-retention-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-canteen-retention-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -142,14 +142,16 @@ dsh plugin --profile <name> add dsh-canteen-retention-check
 - 留样时间是否记到时分、且不在未来？
 - 是否至少冷藏 48 小时才出柜？
 - 有没有单元格还残留 `XXX`、`待填` 这类模板文字？
-- 菜单上的每道菜是否都有留样记录？这一条需要菜单与留样两份台账；只给一份时 `CF-010` 会列进 `skipped`，不会假装跑过。
+- 菜单上的每道菜是否都有留样记录？这一条需要菜单与留样两份台账；用 `menuFile`/`menuMaterial` 传入菜单后会与留样台账按日期+餐次+菜品连接；只给留样一份时 `CF-010` 会列进 `skipped`，不会假装跑过。
 
 ### 工具面
 
 | 参数 | 类型 | 说明 |
 |---|---|---|
 | `file` | string | 材料文件绝对路径（JSON 或 YAML），与 `material` 二选一 |
-| `material` | string | 内联材料文本（JSON 或 YAML），与 `file` 二选一 |
+| `material` | string | 内联留样台账文本（JSON 或 YAML），与 `file` 二选一 |
+| `menuFile` | string | 可选：供餐菜单台账文件绝对路径（JSON 或 YAML）；提供后执行 `CF-010` 跨表核对 |
+| `menuMaterial` | string | 可选：内联供餐菜单台账文本（JSON 或 YAML）；提供后执行 `CF-010` 跨表核对 |
 | `rulesFile` | string | 覆盖配置中的规则库路径（相对插件包根或绝对路径） |
 | `only` | string[] | 只执行这些规则 id；留空表示执行全部规则 |
 
@@ -281,9 +283,9 @@ rows:
 </details>
 
 <details>
-<summary>为什么 `CF-010` 总是 `skipped`？</summary>
+<summary>怎样执行 `CF-010` 跨表规则？</summary>
 
-因为它是唯一一条跨表规则，需要菜单与留样两份台账对上；工具一次只接收一份材料，所以单表运行时它会明确列进 `skipped`，而不是静默省略。跨表连接由 `src/cross.ts` 的 `checkMenuCoverage` 实现，当前工具面还没有把两份材料一起传入的参数。
+在调用 `canteen_retention_check` 时用 `menuFile` 或 `menuMaterial` 同时提供供餐菜单台账（日期、餐次、菜品三列，列名支持中文别名）。工具会把菜单与留样按日期+餐次+菜品连接：菜单上有而留样没有的记录报 error，留样有而菜单找不到的记录也会报出。未提供菜单时，`CF-010` 会明确列进 `skipped` 并写明需要两份台账，而不是静默省略；只提供菜单而没有留样材料时仍按单表拒绝。跨表连接实现见 `src/cross.ts` 的 `checkMenuCoverage`。匹配规则：日期先按日期解析（如 `2026/3/4` 与带时间的 `2026-03-04 11:40` 都归一为同一天）；餐次规范常见同义词（早餐/早饭/早点、午餐/中餐/午饭/中饭、晚餐/晚饭/晚点）；菜名只去掉末尾标点，并忽略空白、全半角与大小写；不建立菜名别名或括号规格映射，无法确定时按未匹配如实报出。
 
 </details>
 
@@ -301,7 +303,7 @@ rows:
 - **某条规则没跑。** 读报告里的 `skipped` 数组，原因写在里面，不要从空 `issues` 推断。
 - **装了却看不到任何发现。** 确认工具真的运行并返回了结果——空结果不等于跳过了检查；缺输入通常报为 `skipped`，不会猜一条发现。
 - **时间看起来偏移。** 全部计算都是对输入字符串做墙上时钟运算，不做时区换算。
-- **找不到包。** 目标运行时为 DSH `>=0.2.1-0 <0.3.0`、Node `^22.19.0 || >=24.0.0`；经 profile 闭包安装：`dsh plugin --profile <name> add dsh-canteen-retention-check`。
+- **找不到包。** 目标运行时为 DSH `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`、Node `^22.19.0 || >=24.0.0`；经 profile 闭包安装：`dsh plugin --profile <name> add dsh-canteen-retention-check`。
 
 ## 安全边界
 
@@ -320,7 +322,7 @@ rows:
 - **「等」字不扩展。** 条文用「等」表示法定记录项不限于四项；本包只核对被明列的四项（名称、量、时间、人员），不据「等」字扩展。
 - **125 克只是数值下限。** 「满足检验需要」是并列的实质要求，无法由台账判断；本包只比较数值，125 克整不报差异。
 - **48 小时只做算术。** 不核对冷藏温度、不核对「专柜」、不核对现场是否确实冷藏；这些台账通常没有记录。只写日期不写时分时按 `00:00` 计，同一天的两个时间会算成 0 天。
-- **跨表规则需要两份台账。** `CF-010` 需要菜单与留样两份材料；工具一次只收一份，单表运行时列进 `skipped`。
+- **跨表规则需要两份台账。** `CF-010` 需要菜单与留样两份材料；用 `menuFile`/`menuMaterial` 传入菜单后才执行，未提供时列进 `skipped`。
 - **列缺失按「不适用」处理。** 台账整列缺失时报告 `skipped`，而不是把每一行都判为违规——一张没有 `留样量` 列的台账是形态问题，逐行报错会把它埋掉。
 - **只对输入字符串做墙上时钟运算。** 不做时区换算，也不做跨时区对齐。
 
@@ -342,7 +344,7 @@ rows:
 
 | 项目 | 状态 |
 |---|---|
-| Harness | `engines.dsh` 为 `>=0.2.1-0 <0.3.0`；peer 范围为 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` |
+| Harness | `engines.dsh` 为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；peer 范围为 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 模型 | 文本模型完全支持；无需额外模型能力 |

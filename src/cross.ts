@@ -11,8 +11,10 @@
  */
 
 import { joinTables, type JoinResult, type JoinSpec } from './shared/join.ts'
+import { parseWallClock } from './shared/datetime.ts'
+import { issueId, type Issue, type Locator } from './shared/report.ts'
+import type { Severity } from './shared/report.ts'
 import type { TableInput } from './shared/rows.ts'
-import type { Issue, Locator } from './shared/report.ts'
 
 /** The join this pack declares, in one place so the rule and the test agree. */
 export const MENU_TO_SAMPLES: JoinSpec = {
@@ -20,6 +22,61 @@ export const MENU_TO_SAMPLES: JoinSpec = {
   from: { table: 'menu', fields: ['date', 'meal', 'dish'] },
   to: { table: 'samples', fields: ['sampleDate', 'meal', 'dish'] },
   match: { mode: 'loose' },
+}
+
+/** Canonicalise a few unambiguous Chinese meal-name variants; unknown values pass through. */
+function normaliseMeal(raw: string): string {
+  const text = raw.trim().normalize('NFKC').replace(/\s+/gu, '')
+  const aliases: Record<string, string> = {
+    早餐: '早餐',
+    早饭: '早餐',
+    早点: '早餐',
+    午餐: '午餐',
+    中餐: '午餐',
+    午饭: '午餐',
+    中饭: '午餐',
+    晚餐: '晚餐',
+    晚饭: '晚餐',
+    晚点: '晚餐',
+  }
+  return aliases[text] ?? text
+}
+
+/** Trim only trailing sentence punctuation from dish names before the loose join. */
+function normaliseDish(raw: string): string {
+  return raw.trim().replace(/[。，,.;；、]+$/u, '').trim()
+}
+
+/** Project a parsed menu onto the join's three canonical key columns. */
+export function menuJoinTable(menu: TableInput): TableInput {
+  return {
+    ...menu,
+    columns: ['date', 'meal', 'dish'],
+    rows: menu.rows.map((row) => ({
+      row: row.row,
+      fields: {
+        date: parseWallClock(row.fields.date ?? '')?.date ?? (row.fields.date ?? '').trim(),
+        meal: normaliseMeal(row.fields.meal ?? ''),
+        dish: normaliseDish(row.fields.dish ?? ''),
+      },
+    })),
+  }
+}
+
+/** Project a retained-sample ledger onto the join's key columns. */
+export function samplesJoinTable(samples: TableInput): TableInput {
+  return {
+    ...samples,
+    columns: ['sampleDate', 'meal', 'dish'],
+    rows: samples.rows.map((row) => ({
+      row: row.row,
+      fields: {
+        sampleDate: parseWallClock(row.fields.sampledAt ?? '')?.date ?? (row.fields.sampledAt ?? '').trim(),
+        meal: normaliseMeal(row.fields.meal ?? ''),
+        dish: normaliseDish(row.fields.foodName ?? ''),
+      },
+    })),
+  }
 }
 
 /**
@@ -36,14 +93,16 @@ export function issuesOf(
   ruleId: string,
   basis: string,
   labels: { from: string; to: string },
+  options: { severity?: Severity; plugin?: string } = {},
 ): Issue[] {
   const issues: Issue[] = []
+  const severity = options.severity ?? 'error'
+  const plugin = options.plugin ?? 'dsh-canteen-retention-check'
   const add = (locator: Locator, found: string, expected: string, fix: string): void => {
-    const id = `${ruleId}.${hashOf(locator)}`
     issues.push({
-      id,
+      id: issueId(plugin, ruleId, locator),
       ruleId,
-      severity: 'error',
+      severity,
       locator,
       found,
       expected,
@@ -79,24 +138,6 @@ export function issuesOf(
   return issues
 }
 
-/** A small hash so an issue id is stable without importing the report internals twice. */
-function hashOf(locator: Locator): string {
-  // The canonical hash lives in report.ts and takes the same shape; importing it here
-  // would create a cycle through rows.ts, so the field list is repeated deliberately.
-  const keys = ['file', 'page', 'para', 'line', 'row', 'cell', 'column', 'table'] as const
-  let hash = 0x811c9dc5
-  for (const key of keys) {
-    const value = (locator as Record<string, string | number | undefined>)[key]
-    if (value === undefined) continue
-    const chunk = `${key}=${String(value)};`
-    for (let index = 0; index < chunk.length; index++) {
-      hash ^= chunk.charCodeAt(index)
-      hash = Math.imul(hash, 0x01000193) >>> 0
-    }
-  }
-  return hash.toString(16).padStart(8, '0')
-}
-
 /**
  * Run the cross-table check.
  *
@@ -113,7 +154,8 @@ export function checkMenuCoverage(
   ruleId: string,
   basis: string,
   labels: { from: string; to: string },
+  options: { severity?: Severity; plugin?: string } = {},
 ): { issues: Issue[]; join: JoinResult } {
   const join = joinTables(menu, samples, MENU_TO_SAMPLES)
-  return { issues: issuesOf(join, ruleId, basis, labels), join }
+  return { issues: issuesOf(join, ruleId, basis, labels, options), join }
 }

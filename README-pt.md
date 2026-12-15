@@ -19,7 +19,7 @@ Um verificador de dados para o DeepSeek Harness: lê um registo de retenção de
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-canteen-retention-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-canteen-retention-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-canteen-retention-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-canteen-retention-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
@@ -142,14 +142,16 @@ Perguntas a que responde:
 - A hora está registada ao minuto e não no futuro?
 - A amostra ficou pelo menos 48 horas antes da libertação?
 - Resta texto de modelo como `XXX` ou `待填` em alguma célula?
-- Cada prato do menu tem amostra retida? Esta precisa de dois registos; se só for entregue um, `CF-010` é listada em `skipped` em vez de fingir que correu.
+- Cada prato do menu tem amostra retida? Esta precisa de dois registos; passe o menu com `menuFile`/`menuMaterial` e a ferramenta liga-o às amostras por data + refeição + prato. Se só for entregue o registo de retenção, `CF-010` é listada em `skipped` em vez de fingir que correu.
 
 ### Superfície da ferramenta
 
 | Argumento | Tipo | Significado |
 |---|---|---|
 | `file` | string | Caminho absoluto do material (JSON ou YAML); um de `file` / `material` |
-| `material` | string | Texto do material em linha (JSON ou YAML); um de `file` / `material` |
+| `material` | string | Texto do registo de retenção em linha (JSON ou YAML); um de `file` / `material` |
+| `menuFile` | string | Opcional: caminho absoluto do menu de pratos servidos (JSON ou YAML); com ele executa-se `CF-010` |
+| `menuMaterial` | string | Opcional: texto do menu servido em linha (JSON ou YAML); com ele executa-se `CF-010` |
 | `rulesFile` | string | Substitui o caminho configurado do pacote de regras (relativo à raiz do pacote ou absoluto) |
 | `only` | string[] | Executa apenas estes ids de regra; vazio significa todas |
 
@@ -284,9 +286,9 @@ Hora de saída menos hora de colheita, em minutos, convertida em dias e comparad
 </details>
 
 <details>
-<summary>Porque é que `CF-010` está sempre em `skipped`?</summary>
+<summary>Como executar a regra de duas tabelas `CF-010`?</summary>
 
-Porque é a única regra de duas tabelas e precisa de um menu e de um registo de retenção. A ferramenta aceita um material de cada vez, pelo que uma execução de uma só tabela a lista em `skipped` em vez de a omitir em silêncio. A junção é implementada por `checkMenuCoverage` em `src/cross.ts`; a superfície atual da ferramenta não tem qualquer argumento que forneça os dois materiais.
+Passe o menu a `canteen_retention_check` através de `menuFile` ou `menuMaterial` (colunas de data, refeição e prato). A ferramenta liga as linhas do menu às amostras por data + refeição + prato: um prato do menu sem amostra retida é comunicado como erro, e uma amostra que não aparece no menu também é comunicada. Sem menu, `CF-010` é listada em `skipped` com o motivo de que são precisos dois registos; nunca é omitida em silêncio. A junção é implementada por `checkMenuCoverage` em `src/cross.ts`. Correspondência: as datas são analisadas primeiro (`2026/3/4` e `2026-03-04 11:40` normalizam-se para o mesmo dia); os sinónimos chineses habituais de refeição são canonizados (早餐/早饭/早点, 午餐/中餐/午饭/中饭, 晚餐/晚饭/晚点); os nomes de prato apenas perdem a pontuação final, ignorando espaços, largura total/meia e maiúsculas; não há mapa de aliases nem de variantes entre parênteses, pelo que o duvidoso é reportado como não correspondido.
 
 </details>
 
@@ -304,7 +306,7 @@ A verificação é correspondência de colunas e aritmética de datas local — 
 - **Uma regra não correu.** Leia o array `skipped` do relatório; o motivo está lá. Não o deduza de uma lista `issues` vazia.
 - **Instala-se mas não mostra achados.** Confirme que a ferramenta correu e devolveu um resultado — um resultado vazio não é uma execução ignorada; a falta de entrada é normalmente reportada como `skipped`, nunca adivinhada como achado.
 - **As horas parecem deslocadas.** Todo o cálculo é aritmética de relógio de parede sobre as cadeias de entrada; não é aplicada conversão de fuso horário.
-- **O pacote não é encontrado.** O ambiente alvo é DSH `>=0.2.1-0 <0.3.0` e Node `^22.19.0 || >=24.0.0`; instale através do fecho do perfil: `dsh plugin --profile <name> add dsh-canteen-retention-check`.
+- **O pacote não é encontrado.** O ambiente alvo é DSH `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` e Node `^22.19.0 || >=24.0.0`; instale através do fecho do perfil: `dsh plugin --profile <name> add dsh-canteen-retention-check`.
 
 ## Limites de segurança
 
@@ -323,7 +325,7 @@ A verificação é correspondência de colunas e aritmética de datas local — 
 - **O «等» (etc.) não é ampliado.** O artigo diz que os elementos legais de registo não se limitam aos quatro enumerados; este pacote verifica apenas os quatro nomeados (nome, peso, hora, pessoa) e não amplia por «etc.».
 - **125 gramas é apenas um mínimo numérico.** «Satisfazer as necessidades de inspeção» é um requisito substantivo à parte que um registo não consegue decidir; o pacote compara apenas o número e exatamente 125 gramas não é reportado.
 - **48 horas é apenas aritmética.** Não verifica a temperatura de refrigeração, o «armário dedicado» nem se a amostra foi realmente conservada no frio; os registos habitualmente não o recolhem. Um valor só com data conta como `00:00`, pelo que duas horas do mesmo dia dão 0 dias.
-- **A regra de duas tabelas precisa de dois registos.** `CF-010` precisa de um menu e de um registo de retenção; a ferramenta aceita um material, pelo que uma execução de uma só tabela a lista em `skipped`.
+- **A regra de duas tabelas precisa de dois registos.** `CF-010` precisa de um menu e de um registo de retenção; passe o menu com `menuFile`/`menuMaterial`; caso contrário, é listada em `skipped`.
 - **Uma coluna ausente é «não aplicável».** Quando falta uma coluna inteira, o relatório diz `skipped` em vez de marcar cada linha como infração: um registo sem a coluna `留样量` é um problema de forma e os erros linha a linha enterrá-lo-iam.
 - **Apenas aritmética de relógio de parede.** Sem conversão de fuso horário nem alinhamento entre fusos.
 
@@ -345,7 +347,7 @@ Evidência estática: toda a superfície de registo de `src/index.ts` é uma cha
 
 | Superfície | Estado |
 |---|---|
-| Harness | `engines.dsh` é `>=0.2.1-0 <0.3.0`; intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` |
+| Harness | `engines.dsh` é `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sem código nativo, sem rede, sem chamadas ao modelo) |
 | Modelo | Modelos de texto totalmente suportados; não é precisa capacidade extra |

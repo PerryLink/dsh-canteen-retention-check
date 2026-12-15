@@ -19,7 +19,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-canteen-retention-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-canteen-retention-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-canteen-retention-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-canteen-retention-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -138,14 +138,16 @@ Questions it answers:
 - Is the retention time recorded to the minute, and not in the future?
 - Was the sample kept at least 48 hours before release?
 - Does any cell still hold template text such as `XXX` or a blank fill-in marker?
-- Does every dish on the menu have a retained sample? This one needs two ledgers; when only one is supplied, `CF-010` is listed in `skipped` rather than pretending it ran.
+- Does every dish on the menu have a retained sample? This one needs two ledgers; pass the menu through `menuFile`/`menuMaterial` and the tool joins it to the samples by date + meal + dish. When only the retention ledger is supplied, `CF-010` is listed in `skipped` rather than pretending it ran.
 
 ### Tool surface
 
 | Argument | Type | Meaning |
 |---|---|---|
 | `file` | string | Absolute path to the material (JSON or YAML); one of `file` / `material` |
-| `material` | string | Inline material text (JSON or YAML); one of `file` / `material` |
+| `material` | string | Inline retention-ledger text (JSON or YAML); one of `file` / `material` |
+| `menuFile` | string | Optional: absolute path to the served-dish menu (JSON or YAML); when supplied, `CF-010` runs the cross-table check |
+| `menuMaterial` | string | Optional: inline served-dish menu text (JSON or YAML); when supplied, `CF-010` runs the cross-table check |
 | `rulesFile` | string | Override the configured rule-pack path (relative to the package root or absolute) |
 | `only` | string[] | Run only these rule ids; empty means every rule |
 
@@ -289,9 +291,9 @@ Release time minus sampling time, in minutes, converted to days and compared wit
 </details>
 
 <details>
-<summary>Why is `CF-010` always `skipped`?</summary>
+<summary>How do I run the `CF-010` cross-table rule?</summary>
 
-Because it is the one cross-table rule and needs a menu plus a retention ledger. The tool accepts one material at a time, so a single-table run lists it in `skipped` rather than silently omitting it. The join itself is implemented by `checkMenuCoverage` in `src/cross.ts`; the current tool surface has no argument that supplies both materials.
+Pass the served-dish menu to `canteen_retention_check` via `menuFile` or `menuMaterial` (columns for date, meal and dish, with Chinese aliases). The tool joins menu rows to retained samples by date + meal + dish: a menu dish with no retained sample is reported as an error, and a sample that cannot be found on the menu is also reported. Without a menu, `CF-010` is listed in `skipped` with the reason that two ledgers are required — it is never silently omitted. The join itself is implemented by `checkMenuCoverage` in `src/cross.ts`. Matching: dates are parsed first (`2026/3/4` and `2026-03-04 11:40` both normalise to the same day); common Chinese meal synonyms are canonicalised (早餐/早饭/早点, 午餐/中餐/午饭/中饭, 晚餐/晚饭/晚点); dish names only lose trailing punctuation, and whitespace, full/half width and case are ignored; there is no dish-name alias or parenthetical-variant map, so uncertain pairs are reported as unmatched rather than guessed.
 
 </details>
 
@@ -309,7 +311,7 @@ The check is local column matching and date arithmetic — no network requests, 
 - **A rule did not run.** Read the `skipped` array in the report; the reason is written there. Do not infer from an empty `issues` list.
 - **It installs but shows no findings.** Confirm the tool actually ran and returned a result — an empty result is not a skipped run; missing input is usually reported as `skipped`, never guessed as a finding.
 - **Times look shifted.** All computation is wall-clock arithmetic on the input strings; no timezone conversion is applied.
-- **The package is not found.** The target runtime is DSH `>=0.2.1-0 <0.3.0` and Node `^22.19.0 || >=24.0.0`; install through the profile closure: `dsh plugin --profile <name> add dsh-canteen-retention-check`.
+- **The package is not found.** The target runtime is DSH `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` and Node `^22.19.0 || >=24.0.0`; install through the profile closure: `dsh plugin --profile <name> add dsh-canteen-retention-check`.
 
 ## Security boundaries
 
@@ -328,7 +330,7 @@ The check is local column matching and date arithmetic — no network requests, 
 - **The Chinese term for "etc." is not expanded.** The clause says the statutory record items are not limited to the four listed; this pack checks only the four named items (name, weight, time, keeper) and does not expand on "etc.".
 - **125 grams is only a numeric floor.** "Meets inspection needs" is a separate substantive requirement that a ledger cannot decide; the pack compares the number only, and exactly 125 grams is not reported.
 - **48 hours is arithmetic only.** It does not check refrigeration temperature, the "dedicated cabinet", or whether the sample was actually kept cold; ledgers usually do not record those. A date-only value counts as `00:00`, so two same-day times compute to 0 days.
-- **The cross-table rule needs two ledgers.** `CF-010` needs a menu and a retention ledger; the tool accepts one material, so a single-table run lists it in `skipped`.
+- **The cross-table rule needs two ledgers.** `CF-010` needs a menu and a retention ledger; pass the menu through `menuFile`/`menuMaterial`, otherwise it is listed in `skipped`.
 - **A missing column is "not applicable".** When a whole column is absent the report says `skipped` rather than marking every row as a violation — a ledger without a weight column is a shape problem, and per-row errors would bury it.
 - **Wall-clock arithmetic only.** No timezone conversion and no cross-timezone alignment.
 
@@ -350,7 +352,7 @@ Static evidence: the entire registration surface of `src/index.ts` is one `ctx.t
 
 | Surface | Status |
 |---|---|
-| Harness | `engines.dsh` is `>=0.2.1-0 <0.3.0`; peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` |
+| Harness | `engines.dsh` is `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All platforms (pure ESM; no native code, no network, no model call) |
 | Model | Text models fully supported; no extra model capability required |
