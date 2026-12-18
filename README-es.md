@@ -8,13 +8,13 @@
 
 # dsh-canteen-retention-check
 
-Versión actual `0.2.12`.
+Versión actual `0.2.13`.
 
 **Comprueba cada fila de muestra retenida contra los cuatro elementos exigidos, el mínimo de 125 gramos, la ventana de 48 horas y los marcadores de plantilla que quedan: solo lista lo que el registro puede probar y deja el dictamen al revisor.**
 
 Un verificador de datos para DeepSeek Harness: lee un registro de retención de muestras de comedor (una fila por muestra), aplica el paquete de reglas versionado incluido (CF-001..CF-010) y nunca escribe en el material: sin red y sin llamadas al modelo.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
