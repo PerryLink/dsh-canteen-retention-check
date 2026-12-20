@@ -8,7 +8,7 @@
 
 # dsh-canteen-retention-check
 
-Versión actual `0.2.13`.
+Versión actual `0.2.14`.
 
 **Comprueba cada fila de muestra retenida contra los cuatro elementos exigidos, el mínimo de 125 gramos, la ventana de 48 horas y los marcadores de plantilla que quedan: solo lista lo que el registro puede probar y deja el dictamen al revisor.**
 
