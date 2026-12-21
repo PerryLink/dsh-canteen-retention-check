@@ -8,7 +8,7 @@
 
 # dsh-canteen-retention-check
 
-Versão atual `0.2.14`.
+Versão atual `0.2.15`.
 
 **Verifica cada linha de amostra retida contra os quatro elementos exigidos, o mínimo de 125 gramas, a janela de 48 horas e os marcadores de modelo restantes — lista apenas o que o registo consegue provar e deixa a decisão para o revisor.**
 

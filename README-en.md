@@ -8,7 +8,7 @@
 
 # dsh-canteen-retention-check
 
-Current version `0.2.14`.
+Current version `0.2.15`.
 
 **Check every retained-sample row against the four required elements, the 125-gram floor, the 48-hour window, and leftover template placeholders — report only what the ledger can prove, leave the verdict to the reviewer.**
 
