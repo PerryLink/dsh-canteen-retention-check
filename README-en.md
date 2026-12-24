@@ -70,7 +70,7 @@ Works out of the box with `rules/canteen-retention.yaml`. Override `rulesFile`, 
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · Offline read-only rule checker
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · Offline read-only rule checker
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

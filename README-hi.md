@@ -70,7 +70,7 @@ node samples/quickstart/run.mjs
 ## संगतता
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · ऑफ़लाइन केवल-पढ़ने वाला नियम चेकर
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · ऑफ़लाइन केवल-पढ़ने वाला नियम चेकर
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
