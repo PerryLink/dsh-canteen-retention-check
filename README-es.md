@@ -70,7 +70,7 @@ Funciona de inmediato con `rules/canteen-retention.yaml`. Anule `rulesFile`, `di
 ## Compatibilidad
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · Verificador de reglas de solo lectura sin conexión
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node.js `>=24.9.0 <25` · Verificador de reglas de solo lectura sin conexión
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
