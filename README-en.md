@@ -20,6 +20,13 @@ Check canteen food-sample retention logs for the 4 core fields, 125g minimum wei
 dsh plugin --profile <name> add dsh-canteen-retention-check
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/CF-001-unsafe.yaml`)*
+
+
 ### 2. Run with the bundled sample
 
 Ask DeepSeek Harness in chat:
