@@ -8,6 +8,11 @@
 
 ![dsh-canteen-retention-check 工具卡片](docs/assets/dsh-canteen-retention-check-tool-card-2026-12-13.png)
 
+
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
 ## 简介
 
 `dsh-canteen-retention-check` 是面向食堂管理员与食品安全员的 DeepSeek Harness（DSH）纯本地台账核查插件。它只读解析 JSON/YAML 食堂留样台账，依据随包规则包 `rules/canteen-retention.yaml`（9 条单表规则 + 1 条跨表菜单核对规则）检查品名、留样量、留样时间、留样人员、125 克下限、48 小时冷藏窗口与模板占位符残留，精准输出行号与栏名差异，为食品安全自查提供可追溯记录。
@@ -35,6 +40,11 @@ node samples/quickstart/run.mjs
 插件将读取 `samples/quickstart/input/CF-001-unsafe.yaml`，返回命中差异（1 条 `error`、`skipped: 1`）及完整 Markdown 报告。
 
 ![dsh-canteen-retention-check 快速上手示例](docs/assets/quickstart.png)
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -70,7 +80,7 @@ node samples/quickstart/run.mjs
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 纯本地只读规则核查
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 纯本地只读规则核查
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
