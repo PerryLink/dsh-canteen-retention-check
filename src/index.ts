@@ -77,7 +77,9 @@ async function readMaterial(file: string | undefined, material: string | undefin
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,
@@ -126,75 +128,88 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       timeoutMs: config.timeoutMs,
       isConcurrencySafe: () => true,
       async execute(args, exec) {
-        const signal =
-          fiberSignal && typeof AbortSignal.any === 'function'
-            ? AbortSignal.any([fiberSignal, exec.signal])
-            : exec.signal
-        const relative = args.rulesFile !== undefined && args.rulesFile.trim() !== '' ? args.rulesFile : config.rulesFile
-        const [material, ruleset] = await Promise.all([
-          readMaterial(args.file, args.material, signal),
-          loadRulesetFile(resolvePackageFile(relative)),
-        ])
-        signal.throwIfAborted()
-        const input = parseMaterial(material.text, material.target)
-        const only = (args.only ?? []).length > 0 ? (args.only as string[]) : config.onlyRules
-        const onlySet = new Set(only)
-        const disabled = new Set([...ruleset.disabled, ...config.disabledRules])
-        const checkedAt = new Date().toISOString()
-        const crossRule = ruleset.crossRules?.find((rule) => rule.id === 'CF-010')
-        const activeCross =
-          crossRule !== undefined && !disabled.has(crossRule.id) && (onlySet.size === 0 || onlySet.has(crossRule.id))
-        let menuInput: ReturnType<typeof parseMenu> | undefined
-        const hasMenu = (args.menuFile?.trim() ?? '') !== '' || (args.menuMaterial?.trim() ?? '') !== ''
-        if (activeCross && hasMenu) {
-          const menu = await readMaterial(args.menuFile, args.menuMaterial, signal)
-          signal.throwIfAborted()
-          menuInput = parseMenu(menu.text, menu.target)
-        }
-        const report = runCheck(input, ruleset, {
-          plugin: name,
-          checkedAt,
-          disabledRules: config.disabledRules,
-          onlyRules: only,
-          skipNotes: config.skipNotes === '' ? undefined : config.skipNotes,
-        })
-        const withNote = (reason: string): string =>
-          config.skipNotes === '' ? reason : `${reason}；${config.skipNotes}`
-        const issues = [...report.issues]
-        const skipped = [...report.skipped]
-        // CF-010 spans two ledgers. Without the menu it cannot execute, and
-        // silently omitting it would read as "everything ran" — so it is listed.
-        if (crossRule !== undefined) {
-          if (disabled.has(crossRule.id)) {
-            skipped.push({ rule: crossRule.id, reason: withNote('该规则在当前配置中被禁用') })
-          } else if (onlySet.size > 0 && !onlySet.has(crossRule.id)) {
-            skipped.push({
-              rule: crossRule.id,
-              reason: withNote(`本次调用通过 only 参数把执行范围限制为 ${only.join(', ')}，本条未执行`),
-            })
-          } else if (menuInput === undefined) {
-            skipped.push({ rule: crossRule.id, reason: withNote('需要菜单与留样两份台账；本次只给了一份，本条未执行') })
-          } else {
-            const result = checkMenuCoverage(
-              menuJoinTable(menuInput),
-              samplesJoinTable(input),
-              crossRule.id,
-              formatBasis(crossRule.basis, crossRule.alsoBasis ?? []),
-              { from: '菜单', to: '留样台账' },
-              { severity: crossRule.severity, plugin: name },
-            )
-            issues.push(...result.issues)
+        const scoped = fiberSignal ? new AbortController() : undefined
+        const onFiberAbort = scoped ? () => scoped.abort(fiberSignal?.reason) : undefined
+        const onExecAbort = scoped ? () => scoped.abort(exec.signal.reason) : undefined
+        if (scoped && fiberSignal && onFiberAbort && onExecAbort) {
+          if (fiberSignal.aborted) scoped.abort(fiberSignal.reason)
+          else if (exec.signal.aborted) scoped.abort(exec.signal.reason)
+          else {
+            fiberSignal.addEventListener('abort', onFiberAbort, { once: true })
+            exec.signal.addEventListener('abort', onExecAbort, { once: true })
           }
         }
-        const withCross = makeReport({
-          plugin: name,
-          target: input.target,
-          checkedAt,
-          rulesetVersion: ruleset.version,
-          issues,
-          skipped,
-        })
-        return buildView(withCross)
+        const signal = scoped ? scoped.signal : exec.signal
+        try {
+          const relative = args.rulesFile !== undefined && args.rulesFile.trim() !== '' ? args.rulesFile : config.rulesFile
+          const [material, ruleset] = await Promise.all([
+            readMaterial(args.file, args.material, signal),
+            loadRulesetFile(resolvePackageFile(relative)),
+          ])
+          signal.throwIfAborted()
+          const input = parseMaterial(material.text, material.target)
+          const only = (args.only ?? []).length > 0 ? (args.only as string[]) : config.onlyRules
+          const onlySet = new Set(only)
+          const disabled = new Set([...ruleset.disabled, ...config.disabledRules])
+          const checkedAt = new Date().toISOString()
+          const crossRule = ruleset.crossRules?.find((rule) => rule.id === 'CF-010')
+          const activeCross =
+            crossRule !== undefined && !disabled.has(crossRule.id) && (onlySet.size === 0 || onlySet.has(crossRule.id))
+          let menuInput: ReturnType<typeof parseMenu> | undefined
+          const hasMenu = (args.menuFile?.trim() ?? '') !== '' || (args.menuMaterial?.trim() ?? '') !== ''
+          if (activeCross && hasMenu) {
+            const menu = await readMaterial(args.menuFile, args.menuMaterial, signal)
+            signal.throwIfAborted()
+            menuInput = parseMenu(menu.text, menu.target)
+          }
+          const report = runCheck(input, ruleset, {
+            plugin: name,
+            checkedAt,
+            disabledRules: config.disabledRules,
+            onlyRules: only,
+            skipNotes: config.skipNotes === '' ? undefined : config.skipNotes,
+          })
+          const withNote = (reason: string): string =>
+            config.skipNotes === '' ? reason : `${reason}；${config.skipNotes}`
+          const issues = [...report.issues]
+          const skipped = [...report.skipped]
+          // CF-010 spans two ledgers. Without the menu it cannot execute, and
+          // silently omitting it would read as "everything ran" — so it is listed.
+          if (crossRule !== undefined) {
+            if (disabled.has(crossRule.id)) {
+              skipped.push({ rule: crossRule.id, reason: withNote('该规则在当前配置中被禁用') })
+            } else if (onlySet.size > 0 && !onlySet.has(crossRule.id)) {
+              skipped.push({
+                rule: crossRule.id,
+                reason: withNote(`本次调用通过 only 参数把执行范围限制为 ${only.join(', ')}，本条未执行`),
+              })
+            } else if (menuInput === undefined) {
+              skipped.push({ rule: crossRule.id, reason: withNote('需要菜单与留样两份台账；本次只给了一份，本条未执行') })
+            } else {
+              const result = checkMenuCoverage(
+                menuJoinTable(menuInput),
+                samplesJoinTable(input),
+                crossRule.id,
+                formatBasis(crossRule.basis, crossRule.alsoBasis ?? []),
+                { from: '菜单', to: '留样台账' },
+                { severity: crossRule.severity, plugin: name },
+              )
+              issues.push(...result.issues)
+            }
+          }
+          const withCross = makeReport({
+            plugin: name,
+            target: input.target,
+            checkedAt,
+            rulesetVersion: ruleset.version,
+            issues,
+            skipped,
+          })
+          return buildView(withCross)
+        } finally {
+          if (onFiberAbort) fiberSignal?.removeEventListener('abort', onFiberAbort)
+          if (onExecAbort) exec.signal.removeEventListener('abort', onExecAbort)
+        }
       },
     }),
   )
