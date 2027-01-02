@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Canteen retention check",
-    "description": "Check every retained-sample row against the four required elements, the 125-gram floor, the 48-hour window, and leftover template placeholders — report only what the ledger can prove, leave the verdict to the reviewer."
+    "description": "Check every retained-sample row against the four required elements, the 125-gram floor, the 48-hour window, and leftover template placeholders — report only what the ledger can prove, leave the verdict to the reviewer.",
+    "detail": "docs/MARKET-en.md"
   }
 }
